@@ -31,7 +31,7 @@ function Login() {
       } else {
         res = await axios.post(baseUrl + "/api/user/register", formData);
       }
-
+      console.log(res);
       toast.success(res.data.message);
       if (res.data.token) {
         setToken(res.data.token);
@@ -68,7 +68,7 @@ function Login() {
         </h1>
         <div className="mt-6">
           <label htmlFor="login" className="text-gray-800">
-            Email or Phone
+            Email
           </label>
           <input
             required

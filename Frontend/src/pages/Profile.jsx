@@ -10,9 +10,28 @@ function Profile() {
 
   const colors = ["bg-indigo-600", "bg-red-500", "bg-blue-500", "bg-green-500", "bg-purple-500", "bg-pink-500", "bg-yellow-500", "bg-indigo-500", "bg-teal-500"];
 
-  function getColors(name){
-    return colors[name.length % colors.length]  
-    
+  function getColor(name) {
+    if (!name) return "bg-gray-500";
+
+    let hash = 0;
+
+    for (let i = 0; i < name.length; i++) {
+      hash = name.charCodeAt(i) + ((hash << 5) - hash);
+    }
+
+    return colors[Math.abs(hash % colors.length)];
+  }
+
+  function getInitials(name) {
+    if(!name) return "bg-gray-500";
+
+    const words = name.split(" ");
+
+    if(words.length === 1){
+      return words[0][0].toUpperCase();
+    } else {
+      return words[0][0].toUpperCase()+words[1][0].toUpperCase();
+    }
   }
 
   useEffect(() => {
@@ -35,7 +54,7 @@ function Profile() {
   return (
     <div className="flex min-h-screen bg-gray-100">
       {/* 🔹 SIDEBAR */}
-      <div className="w-64 bg-white p-6 shadow-md">
+      <div className="w-64 bg-white p-4 shadow-md">
         {/* User Info */}
         <div className="flex items-center gap-3 mb-6 border-b py-2">
           {user?.profileImage ? (
@@ -48,9 +67,9 @@ function Profile() {
             />
           ) : (
             <div
-              className={`w-10 h-10 rounded-full flex items-center justify-center text-white ${getColor(user.name)}`}
+              className={`w-10 h-10 rounded-full p-2 flex items-center justify-center text-white ${getColor(user?.name)}`}
             >
-              {getInitials(user.name)}
+              {getInitials(user?.name)}
             </div>
           )}
           <div>
